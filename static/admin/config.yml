@@ -1,0 +1,71 @@
+backend:
+  name: github
+  repo: jnyberg94/wix-slot
+  branch: main
+
+media_folder: "static/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: work experience
+    label: Work Experience
+    folder: content/experience
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Job Title", name: "title", widget: "string" }
+      - { label: "Company", name: "company", widget: "string" }
+      - { label: "Start Year", name: "start", widget: "string"}
+      - { label: "End Year", name: "end", widget: "string", required: false, default: "Present"  }
+      - { label: "Order", name: "order", widget: "number" }
+  - name: case studies
+    label: Case Studies
+    folder: content/case-studies
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Case Title", name: "title", widget: "string" }
+      - { label: "Result", name: "result", widget: "string" }
+      - { label: "Result Text", name: "resultText", widget: "string" }
+      - { label: "Order", name: "order", widget: "number" }
+      - { label: "Thumbnail", name: "thumbnail", widget: "image" }
+  - name: youtube resources
+    label: Youtube Resources
+    folder: content/youtube-resources
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Video Title", name: "title", widget: "string" }
+      - { label: "URL slug", name: "slug", widget: "string" }
+      - { label: "Thumbnail", name: "thumbnail", widget: "image" }
+      - { label: "Watch Link", name: "watchLink", widget: "string" }
+      - { label: "Figma Link", name: "figmaLink", widget: "string"}
+      - { label: "Figma Download", name: "figmaDownload", widget: "file", media_library: { allow_multiple: false}, media_library_config: { file_types: [".fig"] }}
+      - label: "Images"
+        name: "images"
+        widget: "list" 
+        fields: 
+          - { label: "Media Type", name: "type", widget: "select", options: ["image", "video"], default: "image" }
+          - { label: "Image", name: "image", widget: "image", required: false }
+          - { label: "Video", name: "video", widget: "file", media_library: { type: "video" }, required: false }
+      - { label: "Date", name: "date", widget: "string"}
+  - name: company logos
+    label: Company Logos
+    folder: content/company-logos
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Company", name: "title", widget: "string" }
+      - { label: "Order", name: "order", widget: "number"}
+      - { label: "Link", name: "link", widget: "string"}
+      - { label: "Logo", name: "logo", widget: "image" }
+  - name: email list links
+    label: Email List Links
+    folder: content/email-list-links
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Link", name: "link", widget: "string" }
+      - { label: "ID", name: "id", widget: "string", default: "{{slug}}" }
+      - { label: "Date", name: "date", widget: "string"}

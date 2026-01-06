@@ -1,0 +1,303 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-1: #FAFAFA;
+  --bg-2: #F5F5F5;
+  --bg-3: #EBEBEB;
+  --stroke: #E0E0E0;
+  --dark-stroke: #3E3E3E;
+  --subtext: #7D7D7D;
+  --text: #000000;
+  --button: #161618;
+  --success-bg: #D9F7D7;
+  --success: #149610;
+  --error-bg: #F7D7D8;
+  --error: #EE2C2C;
+  --radius: 16px;
+  --max-width: 1920px;
+  --transition: cubic-bezier(0.075, 0.82, 0.165, 1);
+  --side-margin: 100px;
+  --outer-margin: 20px;
+  --max-width: 1400px;
+  /*
+  --resources-bp: 1506px;
+  --text-bp: 1150px;
+  --sidebar-bp: 930px;
+  --mobile-bp: 700px;
+  */
+
+  --stroke-thin: 0.5px solid var(--stroke);
+
+  --xxs: 4px;
+  --xs: 8px;
+  --sm: 12px;
+  --md: 16px;
+  --lg: 24px;
+  --xl: 32px;
+  --xxl: 48px;
+  --xxxl: 64px;
+}
+
+html, body {
+  overscroll-behavior: none;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans_regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans_semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist_semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist_medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+h1,
+h2,
+h3 {
+  font-family: "Geist";
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 600;
+}
+
+
+h4,
+h5,
+h6,
+input,
+label,
+textarea,
+span,
+li {
+  font-family: "DM Sans";
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 400;
+}
+
+h1.plus {
+  font-size: 40px;
+  line-height: 115%;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: -2.5%;
+}
+
+h1.small {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3,
+input,
+textarea {
+  font-size: 17px;
+}
+
+h4,
+span,
+li {
+  font-size: 15px;
+}
+
+h5 {
+  font-size: 12px;
+}
+
+h6 {
+  font-size: 10px;
+}
+
+.light {
+  font-family: "DM Sans";
+  font-weight: 400;
+}
+
+.medium {
+  font-family: "Geist";
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+.wrapper {
+  margin: 0 var(--side-margin);
+  max-width: var(--max-width);
+  align-self: center;
+}
+
+@media screen and (max-width: 1150px) {
+  :root {
+    --side-margin: 32px;
+    --radius: 8px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  h3,
+  label {
+    font-size: 14px;
+  }
+
+  h4 {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 930px) {
+  :root {
+    --side-margin: 16px;
+    --outer-margin: 16px;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.relative {
+  position: relative;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.text-center {
+  text-align: center;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer !important;
+  padding: 0;
+  font: inherit;
+}
+
+.icon {
+  /* display: block;
+  line-height: 0; */
+  vertical-align: middle;
+}
+
+.scroll-lock {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.column {
+  display: flex;
+  flex-direction: columnvar();
+}
+
+.subtext {
+  color: var(--subtext)
+}
+
+.box-style {
+  background-color: var(--bg-2);
+  border: 1px solid var(--stroke);
+  border-radius: var(--md);
+}
+
+.center-text {
+  text-align: center;
+}
+
+
+.flex-horiz {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-vert {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-xxs {
+  gap: var(--xxs);
+}
+
+.gap-xs {
+  gap: var(--xs);
+}
+
+.gap-sm {
+  gap: var(--sm);
+}
+
+.gap-md {
+  gap: var(--md);
+}
+
+.gap-lg {
+  gap: var(--lg);
+}
+
+.gap-xl {
+  gap: var(--xl);
+}
+
+.gap-xxl {
+  gap: var(--xxl);
+}
+
+.gap-xxxl {
+  gap: var(--xxxl);
+}
